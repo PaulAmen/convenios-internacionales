@@ -1,42 +1,53 @@
-# sv
+# Convenios Internacionales - UNESUM
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Visualización interactiva de los convenios internacionales vigentes de la **Universidad Estatal del Sur de Manabí (UNESUM)**, gestionado por la **Dirección de Cooperación e Internacionalización**.
 
-## Creating a project
+## ✨ Características
 
-If you're seeing this, you've probably already done this step. Congrats!
+- 🗺️ **Mapa Interactivo**: Ubicación de convenios por país con filtrado dinámico.
+- 📊 **Panel de Estadísticas**: Gráficas de convenios por año y estado actual (Activo, Caducado, etc.).
+- 🔍 **Búsqueda y Filtros**: Filtrado avanzado por país, año, estado y búsqueda de texto.
+- 📱 **Diseño Responsivo**: Interfaz optimizada para escritorio y dispositivos móviles.
+- 📋 **Vistas Duales**: Alterna entre vista de tarjetas detalladas o tabla compacta.
+
+## 🚀 Tecnologías
+
+- [Svelte 5](https://svelte.dev/)
+- [Vite](https://vitejs.dev/)
+- [Leaflet](https://leafletjs.com/) (Mapas)
+- [PapaParse](https://www.papaparse.com/) (Procesamiento de datos CSV)
+- GitHub Pages (Hosting)
+
+## 🛠️ Desarrollo
+
+### Instalación
 
 ```sh
-# create a new project
-npx sv create my-app
+npm install
 ```
 
-To recreate this project with the same configuration:
-
-```sh
-# recreate this project
-npx sv create --template minimal --no-types --no-install .
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+### Ejecutar en desarrollo
 
 ```sh
 npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
 ```
 
-## Building
+### Generar archivos para producción
 
-To create a production version of your app:
+El comando de construcción procesa automáticamente el archivo `convenios.csv` y genera el sitio estático en la carpeta `build/`.
 
 ```sh
 npm run build
 ```
 
-You can preview the production build with `npm run preview`.
+## 📄 Datos
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+Los datos se gestionan a través del archivo `convenios.csv` en la raíz del proyecto. El script `scripts/parse-csv.js` se encarga de convertir estos datos a un formato JSON optimizado durante el proceso de build.
+
+## 👨‍💻 Créditos
+
+Desarrollado por: **paul.amen@unesum.edu.ec**
+Dirección de Cooperación e Internacionalización — UNESUM
+
+---
+&copy; 2026 Universidad Estatal del Sur de Manabí
