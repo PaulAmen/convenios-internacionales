@@ -6,8 +6,7 @@
 	<div class="container header-inner">
 		<div class="brand">
 			<div class="logo" aria-hidden="true">
-				<span class="logo-icon">🌐</span>
-				<span class="logo-text">UNESUM</span>
+				<img src="{base}/logo.png" alt="Logo UNESUM" class="logo-img" />
 			</div>
 			<div class="titles">
 				<h1>Convenios Internacionales</h1>
@@ -21,8 +20,8 @@
 	.header {
 		background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
 		color: white;
-		padding: 1.25rem 0;
-		box-shadow: var(--shadow-md);
+		padding: 1rem 0;
+		box-shadow: var(--shadow-lg);
 		position: sticky;
 		top: 0;
 		z-index: 1000;
@@ -37,49 +36,69 @@
 	.brand {
 		display: flex;
 		align-items: center;
-		gap: 1rem;
+		gap: 1.25rem;
 	}
 
 	.logo {
 		display: flex;
 		align-items: center;
-		gap: 0.35rem;
-		background: rgba(255, 255, 255, 0.15);
+		justify-content: center;
+		background: #ffffff;
 		border-radius: var(--radius-md);
-		padding: 0.4rem 0.75rem;
+		height: 80px;
+		width: auto;
+		min-width: 150px;
+		padding: 4px 10px;
+		box-shadow: var(--shadow-md);
 	}
 
-	.logo-icon {
-		font-size: 1.75rem;
+	.logo-img {
+		height: 100%;
+		width: auto;
+		object-fit: contain;
+		display: block;
 	}
 
-	.logo-text {
-		font-weight: 800;
-		font-size: 1.1rem;
-		letter-spacing: 1px;
+	.titles {
+		display: flex;
+		flex-direction: column;
 	}
 
 	.titles h1 {
-		font-size: 1.35rem;
-		font-weight: 700;
-		line-height: 1.2;
+		font-size: 1.5rem;
+		font-weight: 800;
+		line-height: 1.1;
+		letter-spacing: -0.02em;
 	}
 
 	.subtitle {
-		font-size: 0.85rem;
-		opacity: 0.85;
-		font-weight: 400;
+		font-size: 0.875rem;
+		opacity: 0.9;
+		font-weight: 500;
+		letter-spacing: 0.01em;
 	}
 
-	@media (max-width: 600px) {
+	@media (max-width: 640px) {
+		.header {
+			padding: 0.75rem 0;
+		}
+
 		.brand {
-			flex-direction: column;
-			align-items: flex-start;
-			gap: 0.5rem;
+			gap: 0.75rem;
+		}
+
+		.logo {
+			height: 60px;
+			min-width: 120px;
+			padding: 2px 6px;
 		}
 
 		.titles h1 {
-			font-size: 1.1rem;
+			font-size: 1.125rem;
+		}
+
+		.subtitle {
+			font-size: 0.75rem;
 		}
 	}
 </style>

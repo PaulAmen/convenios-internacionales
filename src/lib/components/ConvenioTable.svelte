@@ -75,75 +75,100 @@
 	.table-wrapper {
 		overflow-x: auto;
 		background: var(--color-surface);
-		border-radius: var(--radius-md);
+		border-radius: var(--radius-lg);
 		box-shadow: var(--shadow-sm);
+		border: 1px solid var(--color-border);
 	}
 
 	.convenios-table {
 		width: 100%;
-		border-collapse: collapse;
-		font-size: 0.85rem;
+		border-collapse: separate;
+		border-spacing: 0;
+		font-size: 0.875rem;
 		min-width: 900px;
 	}
 
 	thead {
-		background: var(--color-primary-light);
+		background: var(--color-bg);
 	}
 
 	th {
 		text-align: left;
 		padding: 0;
 		white-space: nowrap;
+		border-bottom: 1px solid var(--color-border);
+		font-weight: 600;
+	}
+	
+	th:first-child {
+		border-top-left-radius: var(--radius-lg);
+	}
+	
+	th:last-child {
+		border-top-right-radius: var(--radius-lg);
 	}
 
 	.sort-btn {
 		display: flex;
 		align-items: center;
-		gap: 0.3rem;
+		gap: 0.5rem;
 		width: 100%;
-		padding: 0.75rem;
+		padding: 1rem 1.25rem;
 		background: none;
 		border: none;
 		cursor: pointer;
-		font-weight: 600;
-		font-size: 0.8rem;
-		color: var(--color-primary-dark);
+		font-weight: 700;
+		font-size: 0.75rem;
+		color: var(--color-text-light);
 		font-family: inherit;
 		text-transform: uppercase;
-		letter-spacing: 0.3px;
+		letter-spacing: 0.05em;
+		transition: background 0.2s;
 	}
 
 	.sort-btn:hover {
-		background: rgba(0, 104, 55, 0.08);
+		background: rgba(0, 0, 0, 0.02);
+		color: var(--color-primary);
 	}
 
 	.sort-arrow {
 		font-size: 0.65rem;
+		color: var(--color-primary);
 	}
 
 	td {
-		padding: 0.65rem 0.75rem;
+		padding: 1rem 1.25rem;
 		border-bottom: 1px solid var(--color-border);
-		vertical-align: top;
+		vertical-align: middle;
+		color: var(--color-text);
+		transition: background 0.2s;
+	}
+	
+	tr:last-child td {
+		border-bottom: none;
 	}
 
 	.col-convenio {
-		max-width: 350px;
+		max-width: 400px;
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
+		font-weight: 500;
 	}
 
-	tr:hover td {
+	tbody tr:hover td {
 		background: var(--color-bg);
 	}
 
 	.badge {
-		display: inline-block;
-		padding: 0.15rem 0.5rem;
-		border-radius: 999px;
-		font-size: 0.72rem;
-		font-weight: 600;
+		display: inline-flex;
+		align-items: center;
+		padding: 0.25rem 0.75rem;
+		border-radius: 9999px;
+		font-size: 0.75rem;
+		font-weight: 700;
 		white-space: nowrap;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
 	}
 </style>

@@ -1,34 +1,41 @@
 :root {
+	/* Brand Colors */
 	--color-primary: #006837;
 	--color-primary-dark: #004d29;
 	--color-primary-light: #e8f5e9;
-	--color-secondary: #1565c0;
+	--color-secondary: #0056b3;
 	--color-secondary-light: #e3f2fd;
 
-	--color-activo: #27ae60;
-	--color-activo-bg: #e8f8f0;
-	--color-inoperativo: #f39c12;
-	--color-inoperativo-bg: #fef9e7;
-	--color-renovar: #3498db;
-	--color-renovar-bg: #ebf5fb;
-	--color-caducado: #e74c3c;
-	--color-caducado-bg: #fdedec;
+	/* Status Colors */
+	--color-activo: #10b981;
+	--color-activo-bg: #d1fae5;
+	--color-inoperativo: #f59e0b;
+	--color-inoperativo-bg: #fef3c7;
+	--color-renovar: #3b82f6;
+	--color-renovar-bg: #dbeafe;
+	--color-caducado: #ef4444;
+	--color-caducado-bg: #fee2e2;
 
-	--color-bg: #f5f7fa;
+	/* Neutral Colors */
+	--color-bg: #f3f4f6;
 	--color-surface: #ffffff;
-	--color-text: #2c3e50;
-	--color-text-light: #6c757d;
-	--color-border: #dee2e6;
+	--color-text: #111827;
+	--color-text-light: #6b7280;
+	--color-border: #e5e7eb;
 
-	--shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
-	--shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
-	--shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+	/* Shadows */
+	--shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+	--shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+	--shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
 
-	--radius-sm: 6px;
-	--radius-md: 10px;
-	--radius-lg: 16px;
+	/* Border Radius */
+	--radius-sm: 0.375rem;
+	--radius-md: 0.5rem;
+	--radius-lg: 0.75rem;
+	--radius-xl: 1rem;
 
-	--font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+	/* Typography */
+	--font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 *,
@@ -41,32 +48,47 @@
 
 html {
 	scroll-behavior: smooth;
+	-webkit-text-size-adjust: 100%;
 }
 
 body {
 	font-family: var(--font-sans);
-	background: var(--color-bg);
+	background-color: var(--color-bg);
 	color: var(--color-text);
 	line-height: 1.6;
 	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
 }
 
 a {
 	color: var(--color-secondary);
 	text-decoration: none;
+	transition: color 0.2s ease;
 }
 
 a:hover {
+	color: var(--color-primary);
 	text-decoration: underline;
 }
 
+button, input, select, textarea {
+	font-family: inherit;
+}
+
 .container {
+	width: 100%;
 	max-width: 1280px;
 	margin: 0 auto;
 	padding: 0 1rem;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 640px) {
+	.container {
+		padding: 0 1.5rem;
+	}
+}
+
+@media (min-width: 1024px) {
 	.container {
 		padding: 0 2rem;
 	}

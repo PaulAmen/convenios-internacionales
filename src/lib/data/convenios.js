@@ -1,5 +1,5 @@
 // Auto-generated from convenios.csv — do not edit manually
-// Generated on 2026-02-19T03:56:22.818Z
+// Generated on 2026-02-19T04:34:31.090Z
 
 export const convenios = [
 	{

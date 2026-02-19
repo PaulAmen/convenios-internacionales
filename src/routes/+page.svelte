@@ -79,20 +79,21 @@
 
 <footer class="footer">
 	<div class="container">
-		<p>&copy; {new Date().getFullYear()} Universidad Estatal del Sur de Manabí — Dirección de Cooperación Internacional</p>
+		<p>&copy; {new Date().getFullYear()} Universidad Estatal del Sur de Manabí — Dirección de Cooperación e Internacionalización</p>
+		<p class="credits">by: <a href="mailto:paul.amen@unesum.edu.ec">paul.amen@unesum.edu.ec</a></p>
 	</div>
 </footer>
 
 <style>
 	main {
-		padding-top: 1.5rem;
-		padding-bottom: 2rem;
+		padding-top: 2.5rem;
+		padding-bottom: 4rem;
 	}
 
 	.cards-grid {
 		display: grid;
 		grid-template-columns: 1fr;
-		gap: 1rem;
+		gap: 1.5rem;
 	}
 
 	@media (min-width: 768px) {
@@ -109,20 +110,42 @@
 
 	.empty-state {
 		text-align: center;
-		padding: 3rem 1rem;
+		padding: 4rem 1.5rem;
 		background: var(--color-surface);
-		border-radius: var(--radius-md);
+		border-radius: var(--radius-lg);
 		box-shadow: var(--shadow-sm);
 		color: var(--color-text-light);
-		font-size: 1rem;
+		font-size: 1.125rem;
+		border: 1px dashed var(--color-border);
 	}
 
 	.footer {
-		background: var(--color-primary-dark);
-		color: rgba(255, 255, 255, 0.75);
+		background: #1e293b;
+		color: rgba(255, 255, 255, 0.8);
 		text-align: center;
-		padding: 1.25rem 0;
-		font-size: 0.82rem;
-		margin-top: 2rem;
+		padding: 2.5rem 0;
+		font-size: 0.875rem;
+		margin-top: auto;
+		border-top: 1px solid rgba(255, 255, 255, 0.1);
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+
+	.credits {
+		font-size: 0.95rem;
+		opacity: 0.9;
+		font-weight: 700;
+		margin-top: 0.5rem;
+	}
+
+	.credits a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.credits a:hover {
+		text-decoration: underline;
+		opacity: 1;
 	}
 </style>

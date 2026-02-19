@@ -86,33 +86,34 @@
 
 <style>
 	.map-section {
-		margin-bottom: 1.5rem;
+		margin-bottom: 2rem;
 	}
 
 	.section-title {
-		font-size: 1.1rem;
+		font-size: 1.25rem;
 		font-weight: 700;
 		color: var(--color-text);
-		margin-bottom: 0.25rem;
+		margin-bottom: 0.5rem;
 	}
 
 	.section-desc {
-		font-size: 0.82rem;
+		font-size: 0.95rem;
 		color: var(--color-text-light);
-		margin-bottom: 0.75rem;
+		margin-bottom: 1rem;
 	}
 
 	.map-container {
-		height: 380px;
-		border-radius: var(--radius-md);
+		height: 400px;
+		border-radius: var(--radius-lg);
 		overflow: hidden;
 		box-shadow: var(--shadow-md);
+		border: 1px solid var(--color-border);
 		z-index: 1;
 	}
 
 	@media (max-width: 600px) {
 		.map-container {
-			height: 280px;
+			height: 300px;
 		}
 	}
 </style>

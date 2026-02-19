@@ -38,39 +38,51 @@
 	.toggle-wrapper {
 		display: flex;
 		justify-content: flex-end;
-		margin-bottom: 1rem;
+		margin-bottom: 1.5rem;
 	}
 
 	.toggle {
-		display: flex;
-		background: var(--color-surface);
-		border-radius: var(--radius-md);
-		box-shadow: var(--shadow-sm);
-		overflow: hidden;
-		border: 2px solid var(--color-border);
+		display: inline-flex;
+		background: var(--color-bg);
+		border-radius: 9999px;
+		padding: 0.25rem;
+		border: 1px solid var(--color-border);
+		box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
 	}
 
 	.toggle-btn {
-		display: flex;
+		display: inline-flex;
 		align-items: center;
-		gap: 0.4rem;
+		gap: 0.5rem;
 		padding: 0.5rem 1rem;
 		border: none;
 		background: none;
 		cursor: pointer;
-		font-size: 0.85rem;
+		font-size: 0.875rem;
 		font-family: inherit;
-		font-weight: 500;
+		font-weight: 600;
 		color: var(--color-text-light);
-		transition: all 0.2s;
+		border-radius: 9999px;
+		transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+		line-height: 1;
 	}
 
 	.toggle-btn.active {
-		background: var(--color-primary);
-		color: white;
+		background: var(--color-surface);
+		color: var(--color-primary);
+		box-shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
 	}
 
 	.toggle-btn:not(.active):hover {
-		background: var(--color-bg);
+		color: var(--color-text);
+		background: rgba(0,0,0,0.03);
+	}
+	
+	.toggle-btn svg {
+		opacity: 0.8;
+	}
+	
+	.toggle-btn.active svg {
+		opacity: 1;
 	}
 </style>

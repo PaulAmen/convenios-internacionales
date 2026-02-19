@@ -73,54 +73,84 @@
 	</div>
 
 	<div class="chart-section">
-		<h3 class="chart-title">Convenios por año</h3>
-		<div class="bar-chart">
-			{#each anios as [anio, count]}
-				<button class="bar-group" class:active={activeAnio === anio} onclick={() => toggleAnio(anio)} aria-pressed={activeAnio === anio}>
-					<span class="bar-value">{count}</span>
-					<div class="bar" style="height: {(count / maxAnio) * 100}%"></div>
-					<span class="bar-label">{anio}</span>
+		<div class="chart-header">
+			<h3 class="chart-title">Convenios por año</h3>
+			{#if activeAnio}
+				<button class="clear-selection" onclick={() => toggleAnio(activeAnio)}>
+					Ver todos
 				</button>
-			{/each}
+			{/if}
+		</div>
+		<div class="chart-container">
+			<div class="grid-lines">
+				<div class="grid-line"><span>{maxAnio}</span></div>
+				<div class="grid-line"><span>{Math.round(maxAnio / 2)}</span></div>
+				<div class="grid-line"><span>0</span></div>
+			</div>
+			<div class="bar-chart">
+				{#each anios as [anio, count]}
+					<button class="bar-group" class:active={activeAnio === anio} onclick={() => toggleAnio(anio)} aria-pressed={activeAnio === anio}>
+						<div class="bar-wrapper">
+							<span class="bar-value">{count}</span>
+							<div class="bar" style="height: {(count / maxAnio) * 100}%">
+								<div class="bar-glow"></div>
+							</div>
+						</div>
+						<span class="bar-label">{anio}</span>
+					</button>
+				{/each}
+			</div>
 		</div>
 	</div>
 </section>
 
 <style>
 	.stats {
-		margin: 1.5rem 0;
+		margin: 2rem 0;
 	}
 
 	.stats-cards {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-		gap: 0.75rem;
-		margin-bottom: 1.5rem;
+		grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+		gap: 1rem;
+		margin-bottom: 2rem;
 	}
 
 	.stat-card {
 		background: var(--color-surface);
-		border-radius: var(--radius-md);
-		padding: 1rem;
+		border-radius: var(--radius-lg);
+		padding: 1.25rem;
 		text-align: center;
 		box-shadow: var(--shadow-sm);
-		border: 2px solid transparent;
-		border-left: 4px solid var(--accent, var(--color-primary));
-		background-color: var(--accent-bg, var(--color-primary-light));
-		transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+		border: 1px solid var(--color-border);
+		transition: all 0.2s ease;
 		cursor: pointer;
 		font-family: inherit;
+		position: relative;
+		overflow: hidden;
+	}
+
+	.stat-card::after {
+		content: '';
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		width: 100%;
+		height: 4px;
+		background: var(--accent, var(--color-primary));
+		opacity: 0.7;
 	}
 
 	.stat-card:hover {
-		transform: translateY(-2px);
+		transform: translateY(-3px);
 		box-shadow: var(--shadow-md);
+		border-color: var(--accent, var(--color-primary));
 	}
 
 	.stat-card.active {
+		background-color: var(--accent-bg, var(--color-primary-light));
 		border-color: var(--accent, var(--color-primary));
-		box-shadow: var(--shadow-md), 0 0 0 2px var(--accent, var(--color-primary));
-		transform: translateY(-2px);
+		box-shadow: var(--shadow-md);
 	}
 
 	.stat-card.total {
@@ -134,91 +164,213 @@
 		cursor: default;
 	}
 
+	.stat-card.paises:hover {
+		transform: none;
+		border-color: var(--color-border);
+		box-shadow: var(--shadow-sm);
+	}
+
 	.stat-number {
 		display: block;
-		font-size: 2rem;
+		font-size: 2.25rem;
 		font-weight: 800;
 		color: var(--accent, var(--color-primary));
-		line-height: 1;
+		line-height: 1.1;
+		margin-bottom: 0.25rem;
 	}
 
 	.stat-label {
 		display: block;
-		font-size: 0.8rem;
+		font-size: 0.75rem;
 		color: var(--color-text-light);
-		margin-top: 0.25rem;
-		font-weight: 500;
+		font-weight: 600;
 		text-transform: uppercase;
-		letter-spacing: 0.5px;
+		letter-spacing: 0.05em;
 	}
 
 	.chart-section {
 		background: var(--color-surface);
-		border-radius: var(--radius-md);
-		padding: 1.25rem;
+		border-radius: var(--radius-lg);
+		padding: 1.5rem;
 		box-shadow: var(--shadow-sm);
+		border: 1px solid var(--color-border);
+	}
+
+	.chart-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-bottom: 1.5rem;
 	}
 
 	.chart-title {
-		font-size: 0.95rem;
+		font-size: 1rem;
+		color: var(--color-text);
+		font-weight: 700;
+		margin: 0;
+	}
+
+	.clear-selection {
+		font-size: 0.75rem;
+		color: var(--color-primary);
+		background: var(--color-primary-light);
+		border: none;
+		padding: 0.25rem 0.75rem;
+		border-radius: 999px;
+		cursor: pointer;
+		font-weight: 600;
+		transition: all 0.2s;
+	}
+
+	.clear-selection:hover {
+		background: var(--color-primary);
+		color: white;
+	}
+
+	.chart-container {
+		position: relative;
+		height: 200px;
+		margin-top: 1rem;
+	}
+
+	.grid-lines {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		pointer-events: none;
+	}
+
+	.grid-line {
+		width: 100%;
+		border-top: 1px dashed var(--color-border);
+		position: relative;
+	}
+
+	.grid-line span {
+		position: absolute;
+		right: 100%;
+		top: -0.5rem;
+		margin-right: 0.5rem;
+		font-size: 0.7rem;
 		color: var(--color-text-light);
-		margin-bottom: 1rem;
 		font-weight: 600;
 	}
 
 	.bar-chart {
+		position: relative;
 		display: flex;
 		align-items: flex-end;
-		gap: 0.75rem;
-		height: 150px;
-		padding-top: 1.5rem;
+		justify-content: center;
+		gap: 1.5rem;
+		height: 100%;
+		z-index: 1;
+		padding-left: 2rem;
+		max-width: 600px;
+		margin: 0 auto;
 	}
 
 	.bar-group {
-		flex: 1;
+		flex: 0 1 60px;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
 		height: 100%;
 		justify-content: flex-end;
 		background: none;
-		border: 2px solid transparent;
-		border-radius: var(--radius-sm);
-		padding: 0.25rem;
+		border: none;
+		padding: 0;
 		cursor: pointer;
 		font-family: inherit;
-		transition: border-color 0.2s, background-color 0.2s;
+		transition: all 0.2s;
 	}
 
-	.bar-group:hover {
-		background-color: var(--color-primary-light);
-	}
-
-	.bar-group.active {
-		border-color: var(--color-primary);
-		background-color: var(--color-primary-light);
-	}
-
-	.bar-value {
-		font-size: 0.8rem;
-		font-weight: 700;
-		color: var(--color-primary);
-		margin-bottom: 0.25rem;
+	.bar-wrapper {
+		width: 100%;
+		height: 100%;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		align-items: center;
+		position: relative;
 	}
 
 	.bar {
 		width: 100%;
-		max-width: 60px;
-		background: linear-gradient(180deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+		max-width: 44px;
+		background: var(--color-primary);
 		border-radius: var(--radius-sm) var(--radius-sm) 0 0;
-		min-height: 8px;
-		transition: height 0.5s ease;
+		min-height: 4px;
+		transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+		transform-origin: bottom;
+		position: relative;
+		overflow: hidden;
+	}
+
+	.bar-glow {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 40px;
+		background: linear-gradient(180deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 100%);
+	}
+
+	.bar-group:hover .bar {
+		background: var(--color-primary-dark);
+		transform: scaleX(1.1);
+	}
+
+	.bar-group.active .bar {
+		background: var(--color-primary-dark);
+		box-shadow: 0 0 12px rgba(0, 104, 55, 0.3);
+	}
+
+	.bar-value {
+		font-size: 0.75rem;
+		font-weight: 700;
+		color: var(--color-primary);
+		margin-bottom: 0.5rem;
+		opacity: 0;
+		transform: translateY(5px);
+		transition: all 0.2s;
+	}
+
+	.bar-group:hover .bar-value,
+	.bar-group.active .bar-value {
+		opacity: 1;
+		transform: translateY(0);
 	}
 
 	.bar-label {
-		font-size: 0.8rem;
+		font-size: 0.75rem;
 		color: var(--color-text-light);
-		margin-top: 0.5rem;
-		font-weight: 600;
+		margin-top: 0.75rem;
+		font-weight: 700;
+		transition: color 0.2s;
+	}
+
+	.bar-group:hover .bar-label,
+	.bar-group.active .bar-label {
+		color: var(--color-text);
+	}
+
+	@media (max-width: 640px) {
+		.bar-chart {
+			padding-left: 0;
+			gap: 0.75rem;
+		}
+
+		.bar-group {
+			flex: 1;
+		}
+
+		.bar-label {
+			font-size: 0.65rem;
+		}
 	}
 </style>
