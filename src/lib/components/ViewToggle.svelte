@@ -1,0 +1,76 @@
+<script>
+	let { view = $bindable() } = $props();
+</script>
+
+<div class="toggle-wrapper">
+	<div class="toggle" role="radiogroup" aria-label="Tipo de vista">
+		<button
+			class="toggle-btn"
+			class:active={view === 'cards'}
+			onclick={() => view = 'cards'}
+			role="radio"
+			aria-checked={view === 'cards'}
+		>
+			<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+				<rect x="3" y="3" width="7" height="7" rx="1" />
+				<rect x="14" y="3" width="7" height="7" rx="1" />
+				<rect x="3" y="14" width="7" height="7" rx="1" />
+				<rect x="14" y="14" width="7" height="7" rx="1" />
+			</svg>
+			Tarjetas
+		</button>
+		<button
+			class="toggle-btn"
+			class:active={view === 'table'}
+			onclick={() => view = 'table'}
+			role="radio"
+			aria-checked={view === 'table'}
+		>
+			<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+				<path d="M3 6h18M3 12h18M3 18h18" />
+			</svg>
+			Tabla
+		</button>
+	</div>
+</div>
+
+<style>
+	.toggle-wrapper {
+		display: flex;
+		justify-content: flex-end;
+		margin-bottom: 1rem;
+	}
+
+	.toggle {
+		display: flex;
+		background: var(--color-surface);
+		border-radius: var(--radius-md);
+		box-shadow: var(--shadow-sm);
+		overflow: hidden;
+		border: 2px solid var(--color-border);
+	}
+
+	.toggle-btn {
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+		padding: 0.5rem 1rem;
+		border: none;
+		background: none;
+		cursor: pointer;
+		font-size: 0.85rem;
+		font-family: inherit;
+		font-weight: 500;
+		color: var(--color-text-light);
+		transition: all 0.2s;
+	}
+
+	.toggle-btn.active {
+		background: var(--color-primary);
+		color: white;
+	}
+
+	.toggle-btn:not(.active):hover {
+		background: var(--color-bg);
+	}
+</style>
